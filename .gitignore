@@ -1,0 +1,19 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Node artifacts if contributors add local tooling
+node_modules/
+coverage/
+
+# WeChat DevTools local output
+miniprogram_npm/
+project.private.config.json
+.weapp/

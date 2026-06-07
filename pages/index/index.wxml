@@ -1,0 +1,93 @@
+<view class="page">
+  <view class="header">
+    <view>
+      <text class="eyebrow">Habit Kit</text>
+      <text class="title">Daily habits</text>
+      <text class="subtitle">{{today}}</text>
+    </view>
+    <button class="icon-button" bindtap="openCreateForm" aria-label="Add habit">+</button>
+  </view>
+
+  <view class="overview">
+    <view class="overview-card primary">
+      <text class="overview-value">{{overview.completionRate}}%</text>
+      <text class="overview-label">Today completion</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{overview.done}}/{{overview.total}}</text>
+      <text class="overview-label">Checked in</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{overview.bestStreak}}</text>
+      <text class="overview-label">Best streak</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{overview.weeklyRate}}%</text>
+      <text class="overview-label">7-day rate</text>
+    </view>
+  </view>
+
+  <view class="habit-list" wx:if="{{habits.length}}">
+    <view wx:for="{{habits}}" wx:key="id" class="habit-card {{item.checked ? 'is-done' : ''}}">
+      <button class="habit-toggle" bindtap="handleToggle" data-id="{{item.id}}" aria-label="Toggle habit">
+        <view class="habit-icon" style="background-color: {{item.color}};">{{item.icon}}</view>
+        <view class="habit-main">
+          <text class="habit-name">{{item.name}}</text>
+          <text class="habit-target">{{item.target}}</text>
+          <view class="progress-track">
+            <view class="progress-fill" style="width: {{item.weeklyPercent}}%; background-color: {{item.color}};"></view>
+          </view>
+        </view>
+        <view class="habit-side">
+          <text class="streak">{{item.streak}}d</text>
+          <text class="check-chip">{{item.checked ? 'Undo' : 'Check'}}</text>
+        </view>
+      </button>
+      <button class="text-button" bindtap="openEditForm" data-id="{{item.id}}">Edit</button>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-title">No habits yet</text>
+    <text class="empty-copy">Create a daily habit to start tracking check-ins on this device.</text>
+    <button class="primary-button" bindtap="openCreateForm">Add first habit</button>
+  </view>
+
+  <view class="footer-actions">
+    <button class="secondary-button" bindtap="resetSampleData">Reset sample data</button>
+  </view>
+
+  <view class="sheet-mask" wx:if="{{formOpen}}" bindtap="closeForm"></view>
+  <view class="sheet" wx:if="{{formOpen}}">
+    <view class="sheet-header">
+      <text class="sheet-title">{{editingId ? 'Edit habit' : 'New habit'}}</text>
+      <button class="sheet-close" bindtap="closeForm">×</button>
+    </view>
+
+    <label class="field">
+      <text class="field-label">Name</text>
+      <input value="{{draft.name}}" data-field="name" bindinput="handleDraftInput" maxlength="24" placeholder="Morning walk" />
+    </label>
+
+    <label class="field">
+      <text class="field-label">Target</text>
+      <input value="{{draft.target}}" data-field="target" bindinput="handleDraftInput" maxlength="36" placeholder="15 minutes" />
+    </label>
+
+    <view class="field-row">
+      <label class="field compact">
+        <text class="field-label">Icon</text>
+        <input value="{{draft.icon}}" data-field="icon" bindinput="handleDraftInput" maxlength="4" />
+      </label>
+      <label class="field compact">
+        <text class="field-label">Color</text>
+        <input value="{{draft.color}}" data-field="color" bindinput="handleDraftInput" maxlength="7" />
+      </label>
+    </view>
+
+    <view class="sheet-actions">
+      <button class="danger-button" wx:if="{{editingId}}" bindtap="deleteHabit" data-id="{{editingId}}">Delete</button>
+      <button class="primary-button" bindtap="saveDraft">Save</button>
+    </view>
+  </view>
+</view>

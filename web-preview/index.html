@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Habit Kit Preview</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #e2e8f0;
+        color: #111827;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+        background:
+          linear-gradient(135deg, rgba(226, 232, 240, 0.9), rgba(220, 252, 231, 0.72)),
+          #f8fafc;
+        padding: 24px;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .phone {
+        width: min(100%, 410px);
+        min-height: 760px;
+        overflow: hidden;
+        border: 1px solid #cbd5e1;
+        border-radius: 28px;
+        background: #f5f7fb;
+        box-shadow: 0 28px 70px rgba(15, 23, 42, 0.2);
+      }
+
+      .status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 42px;
+        padding: 0 22px;
+        background: #ffffff;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 46px;
+        border-bottom: 1px solid #e5e7eb;
+        background: #ffffff;
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      main {
+        padding: 22px 18px 28px;
+      }
+
+      .header,
+      .sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .header {
+        margin-bottom: 18px;
+      }
+
+      .eyebrow,
+      .subtitle,
+      .overview-label,
+      .habit-target,
+      .empty-copy,
+      .field-label {
+        color: #64748b;
+      }
+
+      .eyebrow {
+        margin: 0 0 4px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.08;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        font-size: 13px;
+      }
+
+      .icon-button,
+      .primary-button,
+      .secondary-button,
+      .danger-button,
+      .close-button {
+        border: 0;
+        border-radius: 8px;
+        font-weight: 800;
+      }
+
+      .icon-button,
+      .close-button {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        padding: 0;
+        font-size: 25px;
+      }
+
+      .icon-button,
+      .primary-button {
+        background: #111827;
+        color: #ffffff;
+      }
+
+      .overview {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .overview-card {
+        min-height: 82px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 13px;
+      }
+
+      .overview-card.primary {
+        background: #111827;
+      }
+
+      .overview-value {
+        display: block;
+        font-size: 24px;
+        font-weight: 850;
+      }
+
+      .overview-label {
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+      }
+
+      .primary .overview-value,
+      .primary .overview-label {
+        color: #ffffff;
+      }
+
+      .habit-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .habit-card {
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      .habit-card.is-done {
+        border-color: #86efac;
+      }
+
+      .habit-toggle {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr) 62px;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+        min-height: 84px;
+        border: 0;
+        background: transparent;
+        padding: 13px;
+        color: inherit;
+        text-align: left;
+      }
+
+      .habit-toggle:focus-visible,
+      .text-button:focus-visible,
+      .primary-button:focus-visible,
+      .secondary-button:focus-visible,
+      .danger-button:focus-visible,
+      .icon-button:focus-visible,
+      .close-button:focus-visible {
+        outline: 3px solid #38bdf8;
+        outline-offset: 2px;
+      }
+
+      .habit-icon {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border-radius: 8px;
+        color: #ffffff;
+        font-size: 24px;
+      }
+
+      .habit-name {
+        display: block;
+        overflow: hidden;
+        font-size: 17px;
+        font-weight: 850;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .habit-target {
+        display: block;
+        overflow: hidden;
+        margin-top: 3px;
+        font-size: 13px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .progress-track {
+        overflow: hidden;
+        height: 5px;
+        margin-top: 9px;
+        border-radius: 999px;
+        background: #e2e8f0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+      }
+
+      .habit-side {
+        display: grid;
+        justify-items: end;
+        gap: 6px;
+      }
+
+      .streak {
+        color: #0f766e;
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .check-chip {
+        min-width: 56px;
+        border-radius: 8px;
+        background: #111827;
+        color: #ffffff;
+        padding: 6px 7px;
+        font-size: 12px;
+        font-weight: 850;
+        text-align: center;
+      }
+
+      .is-done .check-chip {
+        background: #16a34a;
+      }
+
+      .text-button {
+        width: 100%;
+        border: 0;
+        border-top: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #334155;
+        padding: 9px 12px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .empty-state {
+        border: 1px dashed #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 26px 18px;
+        text-align: center;
+      }
+
+      .empty-title {
+        display: block;
+        font-size: 19px;
+        font-weight: 850;
+      }
+
+      .empty-copy {
+        display: block;
+        margin: 7px 0 16px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .footer-actions {
+        margin-top: 14px;
+      }
+
+      .primary-button,
+      .secondary-button,
+      .danger-button {
+        min-height: 42px;
+        padding: 10px 14px;
+      }
+
+      .secondary-button {
+        width: 100%;
+        background: #e2e8f0;
+        color: #334155;
+      }
+
+      .danger-button {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+
+      .sheet-mask {
+        position: fixed;
+        inset: 0;
+        display: none;
+        background: rgba(15, 23, 42, 0.42);
+      }
+
+      .sheet {
+        position: fixed;
+        right: 50%;
+        bottom: 24px;
+        display: none;
+        width: min(calc(100% - 36px), 374px);
+        transform: translateX(50%);
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+        padding: 18px;
+      }
+
+      .sheet.is-open,
+      .sheet-mask.is-open {
+        display: block;
+      }
+
+      .sheet-title {
+        margin: 0;
+        font-size: 21px;
+      }
+
+      .close-button {
+        background: #e2e8f0;
+        color: #111827;
+      }
+
+      .field {
+        display: block;
+        margin-top: 14px;
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .field input {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #f8fafc;
+        color: #111827;
+        padding: 0 11px;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 10px;
+      }
+
+      .sheet-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .sheet-actions .primary-button:only-child {
+        grid-column: 1 / -1;
+      }
+
+      @media (max-width: 420px) {
+        body {
+          display: block;
+          padding: 0;
+          background: #f5f7fb;
+        }
+
+        .phone {
+          width: 100%;
+          min-height: 100vh;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        .sheet {
+          right: 0;
+          bottom: 0;
+          width: 100%;
+          transform: none;
+          border-radius: 8px 8px 0 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>LTE 100%</span>
+      </div>
+      <div class="nav">Habit Kit</div>
+      <main>
+        <section class="header">
+          <div>
+            <p class="eyebrow">Habit Kit</p>
+            <h1>Daily habits</h1>
+            <p class="subtitle" id="todayLabel"></p>
+          </div>
+          <button class="icon-button" id="addButton" type="button" aria-label="Add habit">+</button>
+        </section>
+
+        <section class="overview" aria-label="Habit overview">
+          <div class="overview-card primary">
+            <span class="overview-value" id="completionRate">0%</span>
+            <span class="overview-label">Today completion</span>
+          </div>
+          <div class="overview-card">
+            <span class="overview-value" id="doneCount">0/0</span>
+            <span class="overview-label">Checked in</span>
+          </div>
+          <div class="overview-card">
+            <span class="overview-value" id="bestStreak">0</span>
+            <span class="overview-label">Best streak</span>
+          </div>
+          <div class="overview-card">
+            <span class="overview-value" id="weeklyRate">0%</span>
+            <span class="overview-label">7-day rate</span>
+          </div>
+        </section>
+
+        <section class="habit-list" id="habitList" aria-label="Habit list"></section>
+
+        <section class="empty-state" id="emptyState" hidden>
+          <span class="empty-title">No habits yet</span>
+          <span class="empty-copy">Create a daily habit to start tracking check-ins on this device.</span>
+          <button class="primary-button" id="emptyAddButton" type="button">Add first habit</button>
+        </section>
+
+        <div class="footer-actions">
+          <button class="secondary-button" id="resetButton" type="button">Reset sample data</button>
+        </div>
+      </main>
+    </div>
+
+    <div class="sheet-mask" id="sheetMask"></div>
+    <form class="sheet" id="habitForm">
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="sheetTitle">New habit</h2>
+        <button class="close-button" id="closeButton" type="button" aria-label="Close">×</button>
+      </div>
+      <label class="field">
+        <span class="field-label">Name</span>
+        <input id="nameInput" maxlength="24" placeholder="Morning walk" required />
+      </label>
+      <label class="field">
+        <span class="field-label">Target</span>
+        <input id="targetInput" maxlength="36" placeholder="15 minutes" required />
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Icon</span>
+          <input id="iconInput" maxlength="4" value="⭐" />
+        </label>
+        <label class="field">
+          <span class="field-label">Color</span>
+          <input id="colorInput" maxlength="7" value="#0ea5e9" />
+        </label>
+      </div>
+      <div class="sheet-actions" id="sheetActions">
+        <button class="danger-button" id="deleteButton" type="button">Delete</button>
+        <button class="primary-button" type="submit">Save</button>
+      </div>
+    </form>
+
+    <script>
+      const STORAGE_KEY = "habit-miniprogram-kit:v1";
+      const palette = ["#0ea5e9", "#7c3aed", "#16a34a", "#f97316", "#dc2626", "#0891b2"];
+      const defaultHabits = [
+        {
+          id: "water",
+          name: "Drink water",
+          icon: "💧",
+          target: "8 glasses",
+          color: "#0ea5e9",
+          createdAt: "2026-06-01",
+          records: ["2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06"]
+        },
+        {
+          id: "read",
+          name: "Read",
+          icon: "📖",
+          target: "20 minutes",
+          color: "#7c3aed",
+          createdAt: "2026-06-02",
+          records: ["2026-06-04", "2026-06-05", "2026-06-06"]
+        },
+        {
+          id: "move",
+          name: "Move",
+          icon: "🏃",
+          target: "15 minutes",
+          color: "#16a34a",
+          createdAt: "2026-06-03",
+          records: ["2026-06-05"]
+        }
+      ];
+
+      const state = {
+        editingId: "",
+        habits: loadHabits()
+      };
+
+      function todayKey(date = new Date()) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function shiftDate(dateKey, offset) {
+        const date = new Date(`${dateKey}T00:00:00`);
+        date.setDate(date.getDate() + offset);
+        return todayKey(date);
+      }
+
+      function cloneHabits(habits) {
+        return habits.map((habit) => ({ ...habit, records: [...habit.records] }));
+      }
+
+      function createHabitId(name = "habit") {
+        const slug = String(name)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "")
+          .slice(0, 24);
+        const suffix = Date.now().toString(36).slice(-5);
+        return `${slug || "habit"}-${suffix}`;
+      }
+
+      function normalizeRecords(records) {
+        return Array.from(new Set(Array.isArray(records) ? records : []))
+          .filter((record) => /^\d{4}-\d{2}-\d{2}$/.test(record))
+          .sort();
+      }
+
+      function loadHabits() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (Array.isArray(saved) && saved.length > 0) {
+            return cloneHabits(saved.map((habit, index) => ({
+              id: habit.id || createHabitId(habit.name),
+              name: habit.name || "New habit",
+              icon: habit.icon || "⭐",
+              target: habit.target || "Daily",
+              color: habit.color || palette[index % palette.length],
+              createdAt: habit.createdAt || todayKey(),
+              records: normalizeRecords(habit.records)
+            })));
+          }
+        } catch (error) {
+          console.warn("Failed to read local habits", error);
+        }
+
+        return cloneHabits(defaultHabits);
+      }
+
+      function saveHabits() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cloneHabits(state.habits)));
+      }
+
+      function isCheckedOn(habit, dateKey) {
+        return normalizeRecords(habit.records).includes(dateKey);
+      }
+
+      function countRecordsInWindow(habit, endDateKey, days) {
+        let count = 0;
+        const records = normalizeRecords(habit.records);
+
+        for (let index = 0; index < days; index += 1) {
+          if (records.includes(shiftDate(endDateKey, -index))) {
+            count += 1;
+          }
+        }
+
+        return count;
+      }
+
+      function countStreak(habit, dateKey) {
+        const records = normalizeRecords(habit.records);
+        let streak = 0;
+        let cursor = dateKey;
+
+        while (records.includes(cursor)) {
+          streak += 1;
+          cursor = shiftDate(cursor, -1);
+        }
+
+        return streak;
+      }
+
+      function getOverview(habits, dateKey) {
+        const total = habits.length;
+        const done = habits.filter((habit) => isCheckedOn(habit, dateKey)).length;
+        const bestStreak = habits.reduce((max, habit) => Math.max(max, countStreak(habit, dateKey)), 0);
+        const weeklyDone = habits.reduce((sum, habit) => sum + countRecordsInWindow(habit, dateKey, 7), 0);
+        const weeklyGoal = total * 7;
+
+        return {
+          total,
+          done,
+          completionRate: total ? Math.round((done / total) * 100) : 0,
+          bestStreak,
+          weeklyRate: weeklyGoal ? Math.round((weeklyDone / weeklyGoal) * 100) : 0
+        };
+      }
+
+      function toggleHabit(habitId) {
+        const today = todayKey();
+        state.habits = state.habits.map((habit) => {
+          if (habit.id !== habitId) {
+            return habit;
+          }
+
+          const checked = habit.records.includes(today);
+          return {
+            ...habit,
+            records: checked
+              ? habit.records.filter((record) => record !== today)
+              : normalizeRecords([...habit.records, today])
+          };
+        });
+
+        saveHabits();
+        render();
+      }
+
+      function openForm(habitId = "") {
+        const habit = state.habits.find((item) => item.id === habitId);
+        state.editingId = habit ? habit.id : "";
+        document.querySelector("#sheetTitle").textContent = habit ? "Edit habit" : "New habit";
+        document.querySelector("#nameInput").value = habit ? habit.name : "";
+        document.querySelector("#targetInput").value = habit ? habit.target : "";
+        document.querySelector("#iconInput").value = habit ? habit.icon : "⭐";
+        document.querySelector("#colorInput").value = habit ? habit.color : palette[state.habits.length % palette.length];
+        document.querySelector("#deleteButton").hidden = !habit;
+        document.querySelector("#habitForm").classList.add("is-open");
+        document.querySelector("#sheetMask").classList.add("is-open");
+        document.querySelector("#nameInput").focus();
+      }
+
+      function closeForm() {
+        state.editingId = "";
+        document.querySelector("#habitForm").classList.remove("is-open");
+        document.querySelector("#sheetMask").classList.remove("is-open");
+      }
+
+      function render() {
+        const today = todayKey();
+        const overview = getOverview(state.habits, today);
+        const habitList = document.querySelector("#habitList");
+        const emptyState = document.querySelector("#emptyState");
+
+        document.querySelector("#todayLabel").textContent = today;
+        document.querySelector("#completionRate").textContent = `${overview.completionRate}%`;
+        document.querySelector("#doneCount").textContent = `${overview.done}/${overview.total}`;
+        document.querySelector("#bestStreak").textContent = overview.bestStreak;
+        document.querySelector("#weeklyRate").textContent = `${overview.weeklyRate}%`;
+
+        habitList.innerHTML = "";
+        habitList.hidden = state.habits.length === 0;
+        emptyState.hidden = state.habits.length > 0;
+
+        state.habits.forEach((habit) => {
+          const checked = isCheckedOn(habit, today);
+          const weeklyCount = countRecordsInWindow(habit, today, 7);
+          const card = document.createElement("article");
+          card.className = `habit-card${checked ? " is-done" : ""}`;
+          card.innerHTML = `
+            <button class="habit-toggle" type="button" aria-pressed="${checked}">
+              <span class="habit-icon" style="background-color:${habit.color}">${habit.icon}</span>
+              <span>
+                <span class="habit-name">${habit.name}</span>
+                <span class="habit-target">${habit.target}</span>
+                <span class="progress-track">
+                  <span class="progress-fill" style="width:${(weeklyCount / 7) * 100}%;background-color:${habit.color}"></span>
+                </span>
+              </span>
+              <span class="habit-side">
+                <span class="streak">${countStreak(habit, today)}d</span>
+                <span class="check-chip">${checked ? "Undo" : "Check"}</span>
+              </span>
+            </button>
+            <button class="text-button" type="button">Edit</button>
+          `;
+          card.querySelector(".habit-toggle").addEventListener("click", () => toggleHabit(habit.id));
+          card.querySelector(".text-button").addEventListener("click", () => openForm(habit.id));
+          habitList.appendChild(card);
+        });
+      }
+
+      document.querySelector("#addButton").addEventListener("click", () => openForm());
+      document.querySelector("#emptyAddButton").addEventListener("click", () => openForm());
+      document.querySelector("#closeButton").addEventListener("click", closeForm);
+      document.querySelector("#sheetMask").addEventListener("click", closeForm);
+      document.querySelector("#resetButton").addEventListener("click", () => {
+        if (confirm("Replace local habits with sample data?")) {
+          state.habits = cloneHabits(defaultHabits);
+          saveHabits();
+          render();
+        }
+      });
+      document.querySelector("#deleteButton").addEventListener("click", () => {
+        if (state.editingId && confirm("Delete this habit and its local history?")) {
+          state.habits = state.habits.filter((habit) => habit.id !== state.editingId);
+          saveHabits();
+          closeForm();
+          render();
+        }
+      });
+      document.querySelector("#habitForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = {
+          name: document.querySelector("#nameInput").value.trim(),
+          target: document.querySelector("#targetInput").value.trim(),
+          icon: document.querySelector("#iconInput").value.trim() || "⭐",
+          color: document.querySelector("#colorInput").value.trim() || "#0ea5e9"
+        };
+
+        if (state.editingId) {
+          state.habits = state.habits.map((habit) =>
+            habit.id === state.editingId ? { ...habit, ...input } : habit
+          );
+        } else {
+          state.habits = [
+            ...state.habits,
+            {
+              id: createHabitId(input.name),
+              ...input,
+              createdAt: todayKey(),
+              records: []
+            }
+          ];
+        }
+
+        saveHabits();
+        closeForm();
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
