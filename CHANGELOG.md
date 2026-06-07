@@ -9,3 +9,4 @@
 - Rebuilt the browser preview as a mobile-friendly, directly openable HTML experience.
 - Rewrote README in Chinese and English with usage, import, privacy, model, structure, and limits.
 - Added contributing guide, CI workflow, git attributes, gitignore, and dependency-free smoke test.
+- Added `project.config.json` so WeChat DevTools can import the project with a local preview AppID.

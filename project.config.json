@@ -1,0 +1,14 @@
+{
+  "appid": "touristappid",
+  "projectname": "habit-miniprogram-kit",
+  "compileType": "miniprogram",
+  "srcMiniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": false,
+    "urlCheck": false,
+    "enhance": true
+  },
+  "condition": {}
+}

@@ -43,7 +43,7 @@ node scripts/smoke-test.js
 1. 打开微信开发者工具。
 2. 选择“导入项目”。
 3. 项目目录选择本仓库根目录。
-4. AppID 可填写自己的小程序 AppID；只做本地预览时可选择测试号。
+4. 仓库自带 `project.config.json`，默认使用 `touristappid` 方便本地预览；正式开发时请替换为自己的小程序 AppID。
 5. 编译后进入首页即可使用习惯列表、打卡、编辑、删除和重置示例数据。
 
 ### 数据模型
@@ -149,7 +149,7 @@ node scripts/smoke-test.js
 1. Open WeChat DevTools.
 2. Choose Import Project.
 3. Select this repository root as the project directory.
-4. Use your own Mini Program AppID, or a test AppID for local preview.
+4. The repository includes `project.config.json` with `touristappid` for local preview; replace it with your own Mini Program AppID for real development.
 5. Compile and use the homepage to create, check, edit, delete, or reset sample habits.
 
 ### Data Model

@@ -13,6 +13,7 @@ const requiredFiles = [
   ".gitattributes",
   ".gitignore",
   "app.json",
+  "project.config.json",
   "pages/index/index.js",
   "pages/index/index.wxml",
   "pages/index/index.wxss",
@@ -36,11 +37,17 @@ function runFileChecks() {
   assert.match(readme, /## English/);
   assert.match(readme, /微信开发者工具/);
   assert.match(readme, /WeChat DevTools/);
+  assert.match(readme, /project\.config\.json/);
   assert.match(readme, /Privacy/);
   assert.match(readme, /数据模型/);
 
   const appJson = JSON.parse(read("app.json"));
   assert.deepStrictEqual(appJson.pages, ["pages/index/index"]);
+
+  const projectConfig = JSON.parse(read("project.config.json"));
+  assert.strictEqual(projectConfig.compileType, "miniprogram");
+  assert.strictEqual(projectConfig.srcMiniprogramRoot, "./");
+  assert.ok(projectConfig.appid, "project.config.json should provide a preview AppID");
 
   const wxml = read("pages/index/index.wxml");
   ["handleToggle", "openCreateForm", "openEditForm", "resetSampleData"].forEach((marker) => {
